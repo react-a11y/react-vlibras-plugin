@@ -10,6 +10,17 @@ Instale com npm:
 npm install react-vlibras-plugin
 ```
 
+## Compatibilidade
+
+| react-vlibras-plugin | React |
+| --- | --- |
+| 0.2.x | 18.x / 19.x |
+| ≤ 0.1.x | 17.x / 18.x |
+
+Usa React 17? Instale a versão anterior: `npm install react-vlibras-plugin@0.1.3`.
+
+Para desenvolver neste repositório é necessário Node.js `^22.22.3 || ^24.15.0`.
+
 ## Uso
 
 ### 1. Importe o Componente
@@ -26,14 +37,14 @@ import ReactVLibras from 'react-vlibras-plugin';
 
 ### Propriedades
 
-- **`position`**: Posição do widget (`left`, `right`, `top`, `bottom`, `bottom-left`, `top-left`, `bottom-right`, `top-right`). Padrão: `left`.
+- **`position`**: Posição do widget (`left`, `right`, `top`, `bottom`, `bottom-left`, `top-left`, `bottom-right`, `top-right`). Padrão: `right`.
 
   Exemplo:
   ```jsx
   <ReactVLibras position="right" />
   ```
 
-- **`avatar`**: Avatar do widget (`icaro`, `hosana`, `guga`, `random`). Padrão: `random`.
+- **`avatar`**: Avatar do widget (`icaro`, `hosana`, `guga`, `random`). Padrão: `guga`.
 
   Exemplo:
   ```jsx

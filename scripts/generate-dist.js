@@ -25,7 +25,7 @@ const distPackageJson = {
   type: "module",
   keywords: pkg.keywords,
   peerDependencies: {
-    react: '^17.0.0 || ^18.0.0',
+    react: '^18.0.0 || ^19.0.0',
   },
   files: [
     'react-vlibras-plugin.js',
@@ -35,9 +35,11 @@ const distPackageJson = {
   types: './react-vlibras-plugin.d.ts',
   exports: {
     ".": {
+      "types": './react-vlibras-plugin.d.ts',
       "import": './react-vlibras-plugin.js',
-      "require": './react-vlibras-plugin.js'
-    }
+      "default": './react-vlibras-plugin.js'
+    },
+    "./package.json": "./package.json"
   }
 };
 

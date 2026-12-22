@@ -1,7 +1,7 @@
 {
   "name": "react-vlibras-plugin",
   "private": false,
-  "version": "0.1.3",
+  "version": "0.2.0",
   "type": "module",
   "description": "A library for integrating VLibras into React applications.",
   "author": "Lucas Ferreira <lucasferreiralimax@gmail.com>",
@@ -15,35 +15,36 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "build:module": "tsc -p tsconfig.module.json && npm run rename && npm run minify && npm run postbuild",
+    "build:module": "tsc -p tsconfig.module.json && npm run rename && npm run minify && npm run dist:package",
     "rename": "mv dist/ReactVLibras.js dist/react-vlibras-plugin.js",
     "minify": "esbuild dist/**/*.js --minify --outdir=dist --allow-overwrite ",
-    "postbuild": "node scripts/generate-dist.js",
     "lint": "eslint .",
     "preview": "vite preview",
-    "publish": "cd dist && npm pub && cd .."
+    "publish": "cd dist && npm publish",
+    "dist:package": "node scripts/generate-dist.js"
   },
   "dependencies": {
-    "nucleus-react-js": "^0.0.10",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
-    "react-vlibras-plugin": "^0.1.3"
+    "nucleus-react-js": "^0.1.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-vlibras-plugin": "^0.2.0"
   },
   "devDependencies": {
-    "@eslint/js": "^9.19.0",
-    "@types/node": "^22.10.10",
-    "@types/react": "^18.3.18",
-    "@types/react-dom": "^18.3.5",
-    "@vitejs/plugin-react": "^4.3.4",
-    "eslint": "^9.19.0",
-    "eslint-plugin-react-hooks": "^5.1.0",
-    "eslint-plugin-react-refresh": "^0.4.18",
-    "globals": "^15.14.0",
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.8",
+    "globals": "^17.15.1",
     "jsonminify": "^0.4.2",
-    "sass-embedded": "^1.83.4",
-    "typescript": "^5.7.3",
-    "typescript-eslint": "^8.21.0",
-    "vite": "^5.4.14"
+    "sass-embedded": "^1.109.0",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.77.0",
+    "vite": "^8.4.5"
   },
   "keywords": [
     "react",

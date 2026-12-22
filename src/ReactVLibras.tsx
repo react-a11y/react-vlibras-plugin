@@ -24,16 +24,6 @@ type AvatarOption = 'icaro' | 'hosana' | 'guga' | 'random';
 function ReactVLibras({ position = 'right', avatar = 'guga', opacity = 1 }: ReactVLibrasProps) {
   const scriptRef = useRef<HTMLScriptElement | null>(null);
 
-  useEffect(() => {
-    init();
-    return () => {
-      if (scriptRef.current) {
-        document.body.removeChild(scriptRef.current);
-      }
-    };
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
   const init = () => {
     scriptRef.current = document.createElement('script');
     scriptRef.current.src = 'https://vlibras.gov.br/app/vlibras-plugin.js';
@@ -101,6 +91,16 @@ function ReactVLibras({ position = 'right', avatar = 'guga', opacity = 1 }: Reac
 
     observer.observe(document.head, { childList: true, subtree: true });
   };
+
+  useEffect(() => {
+    init();
+    return () => {
+      if (scriptRef.current) {
+        document.body.removeChild(scriptRef.current);
+      }
+    };
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const htmlContentVLibras = `
     <div vw class="enabled">
