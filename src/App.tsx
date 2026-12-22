@@ -1,62 +1,63 @@
 import ReactVLibras from "react-vlibras-plugin";
-import NucleusReact, { NucleusBox } from "nucleus-react-js";
+import NucleusReact, { NucleusBox, NucleusCode } from "nucleus-react-js";
 import { configApp } from "./App.config";
 import "./App.scss";
 
+const positions = ["left", "right", "top", "bottom", "top-left", "top-right", "bottom-left", "bottom-right"];
+const avatars = ["guga", "icaro", "hosana", "random"];
+
+function Options({ label, values }: { label: string; values: string[] }) {
+  return (
+    <ul className="options" aria-label={label}>
+      {values.map((value) => (
+        <li key={value}>
+          <code>{value}</code>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 function App() {
   return (
-    <NucleusReact config={configApp}>
+    <>
+      {/* Outside the nucleus layout: the widget is fixed on screen and must not take a grid slot */}
       <ReactVLibras />
-      <NucleusBox className="example" title="Usage Example">
-        <h3>Widget Position</h3>
+      <NucleusReact config={configApp}>
+      <NucleusBox className="example" title="Usage">
         <p>
-          You can set the widget's position using the <code>position</code>{" "}
-          attribute. For example:
+          Add the component once, anywhere in your app. The VLibras button shows up on the side of the
+          screen and translates the page content into Libras.
         </p>
-        <pre>
-          <code>&lt;react-vlibras-plugin position="left" /&gt;</code>
-        </pre>
+        <NucleusCode language="tsx">{`import ReactVLibras from 'react-vlibras-plugin'
 
-        <h3>Available Position Types</h3>
-        <p>The position options that can be used are:</p>
-        <ul>
-          <li>left</li>
-          <li>right</li>
-          <li>top</li>
-          <li>bottom</li>
-          <li>bottom-left</li>
-          <li>top-left</li>
-          <li>bottom-right</li>
-          <li>top-right</li>
-        </ul>
-
-        <h3>Avatar</h3>
-        <p>
-          You can select the widget's avatar using the <code>avatar</code>{" "}
-          attribute. Example:
-        </p>
-        <pre>
-          <code>&lt;react-vlibras-plugin avatar="hosana" /&gt;</code>
-        </pre>
-
-        <h3>Available Avatar Options</h3>
-        <ul>
-          <li>icaro</li>
-          <li>hosana</li>
-          <li>guga</li>
-          <li>random</li>
-        </ul>
-
-        <h3>Opacity</h3>
-        <p>
-          To adjust the widget's opacity, use the <code>opacity</code>{" "}
-          attribute:
-        </p>
-        <pre>
-          <code>&lt;react-vlibras-plugin opacity="0.8" /&gt;</code>
-        </pre>
+<ReactVLibras />`}</NucleusCode>
       </NucleusBox>
-    </NucleusReact>
+
+      <NucleusBox className="example" title="Prop position">
+        <p>
+          Where the widget button is placed on the screen. Default: <code>right</code>.
+        </p>
+        <NucleusCode language="tsx">{`<ReactVLibras position="left" />`}</NucleusCode>
+        <Options label="Position options" values={positions} />
+      </NucleusBox>
+
+      <NucleusBox className="example" title="Prop avatar">
+        <p>
+          The avatar that signs the translation. Default: <code>guga</code>.
+        </p>
+        <NucleusCode language="tsx">{`<ReactVLibras avatar="hosana" />`}</NucleusCode>
+        <Options label="Avatar options" values={avatars} />
+      </NucleusBox>
+
+      <NucleusBox className="example" title="Prop opacity">
+        <p>
+          Opacity of the widget button, from <code>0</code> to <code>1</code>. Default: <code>1</code>.
+        </p>
+        <NucleusCode language="tsx">{`<ReactVLibras opacity={0.8} />`}</NucleusCode>
+      </NucleusBox>
+      </NucleusReact>
+    </>
   );
 }
 
