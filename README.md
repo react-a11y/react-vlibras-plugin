@@ -10,6 +10,15 @@ Instale com npm:
 npm install react-vlibras-plugin
 ```
 
+## Compatibilidade
+
+| react-vlibras-plugin | React |
+| --- | --- |
+| 0.2.x | 18.x / 19.x |
+| ≤ 0.1.x | 17.x / 18.x |
+
+Usa React 17? Instale a versão anterior: `npm install react-vlibras-plugin@0.1.3`.
+
 ## Uso
 
 ### 1. Importe o Componente
