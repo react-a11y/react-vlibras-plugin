@@ -24,10 +24,10 @@
     "dist:package": "node scripts/generate-dist.js"
   },
   "dependencies": {
-    "nucleus-react-js": "^0.0.10",
+    "nucleus-react-js": "^0.1.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "react-vlibras-plugin": "^0.1.3"
+    "react-vlibras-plugin": "^0.2.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
@@ -51,23 +51,5 @@
     "vlibras",
     "accessibility",
     "a11y"
-  ],
-  "overrides": {
-    "nucleus-react-js": {
-      "react": "$react",
-      "react-dom": "$react-dom"
-    },
-    "darkmode-react-component": {
-      "react": "$react",
-      "react-dom": "$react-dom"
-    },
-    "react-techs-logos": {
-      "react": "$react",
-      "react-dom": "$react-dom"
-    },
-    "react-vlibras-plugin": {
-      "react": "$react",
-      "react-dom": "$react-dom"
-    }
-  }
+  ]
 }
